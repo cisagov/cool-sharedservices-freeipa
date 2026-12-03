@@ -23,7 +23,7 @@ down on top of
 
 ```hcl
 module "example" {
-  source = "github.com/cisagov/cool-sharedservices-freeipa?ref=v2.0.0"
+  source = "github.com/cisagov/cool-sharedservices-freeipa?ref=v3.0.0"
 
   aws_region          = "us-east-1"
   cool_domain         = "example.com"
@@ -56,9 +56,9 @@ module "example" {
 | Name | Source | Version |
 | ---- | ------ | ------- |
 | cw\_alarms\_ipa | github.com/cisagov/instance-cw-alarms-tf-module | n/a |
-| ipa0 | github.com/cisagov/freeipa-server-tf-module | feature%2Fadd-cloud-init-script-to-configure-qualys-cloud-agent |
-| ipa1 | github.com/cisagov/freeipa-server-tf-module | feature%2Fadd-cloud-init-script-to-configure-qualys-cloud-agent |
-| ipa2 | github.com/cisagov/freeipa-server-tf-module | feature%2Fadd-cloud-init-script-to-configure-qualys-cloud-agent |
+| ipa0 | github.com/cisagov/freeipa-server-tf-module | improvement%2Fremove-cdm-nessus-agent |
+| ipa1 | github.com/cisagov/freeipa-server-tf-module | improvement%2Fremove-cdm-nessus-agent |
+| ipa2 | github.com/cisagov/freeipa-server-tf-module | improvement%2Fremove-cdm-nessus-agent |
 | security\_groups | ./security_groups | n/a |
 
 ## Resources ##
@@ -101,10 +101,6 @@ module "example" {
 | cool\_domain | The domain where the COOL resources reside (e.g. "cool.cyber.dhs.gov"). | `string` | `"cool.cyber.dhs.gov"` | no |
 | crowdstrike\_falcon\_sensor\_customer\_id\_key | The SSM Parameter Store key whose corresponding value contains the customer ID for CrowdStrike Falcon (e.g. /cdm/falcon/customer\_id). | `string` | `"/cdm/falcon/customer_id"` | no |
 | crowdstrike\_falcon\_sensor\_tags\_key | The SSM Parameter Store key whose corresponding value contains a comma-delimited list of tags that are to be applied to CrowdStrike Falcon (e.g. /cdm/falcon/tags). | `string` | `"/cdm/falcon/tags"` | no |
-| nessus\_groups | A list of strings, each of which is the name of a group in the CDM Tenable Nessus server that the Nessus Agent should join (e.g. ["group1", "group2"]). | `list(string)` | ```[ "COOL_Fed_32" ]``` | no |
-| nessus\_hostname\_key | The SSM Parameter Store key whose corresponding value contains the hostname of the CDM Tenable Nessus server to which the Nessus Agent should link (e.g. /cdm/nessus/hostname). | `string` | `"/cdm/nessus_hostname"` | no |
-| nessus\_key\_key | The SSM Parameter Store key whose corresponding value contains the secret key that the Nessus Agent should use when linking with the CDM Tenable Nessus server (e.g. /cdm/nessus/key). | `string` | `"/cdm/nessus_key"` | no |
-| nessus\_port\_key | The SSM Parameter Store key whose corresponding value contains the port to which the Nessus Agent should connect when linking with the CDM Tenable Nessus server (e.g. /cdm/nessus/port). | `string` | `"/cdm/nessus_port"` | no |
 | netbios\_name | The NetBIOS name to be used by the server (e.g. EXAMPLE).  Note that NetBIOS names are restricted to at most 15 characters.  These characters must consist only of uppercase letters, numbers, and dashes. | `string` | `"COOL"` | no |
 | provisionaccount\_role\_name | The name of the IAM role that allows sufficient permissions to provision all AWS resources in the Shared Services account. | `string` | `"ProvisionAccount"` | no |
 | provisionfreeipa\_policy\_description | The description to associate with the IAM policy that allows provisioning of FreeIPA in the Shared Services account. | `string` | `"Allows provisioning of FreeIPA in the Shared Services account."` | no |

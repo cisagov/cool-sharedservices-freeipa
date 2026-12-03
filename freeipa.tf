@@ -34,7 +34,7 @@ module "ipa0" {
     aws                                   = aws.sharedservicesprovisionaccount_ipa0
     aws.provision_ssm_parameter_read_role = aws.provision_ssm_parameter_read_role
   }
-  source = "github.com/cisagov/freeipa-server-tf-module"
+  source = "github.com/cisagov/freeipa-server-tf-module?ref=improvement%2Fremove-cdm-nessus-agent"
 
   ami_owner_account_id                      = local.images_account_id
   crowdstrike_falcon_sensor_customer_id_key = var.crowdstrike_falcon_sensor_customer_id_key
@@ -42,10 +42,6 @@ module "ipa0" {
   domain                                    = var.cool_domain
   hostname                                  = "ipa0.${var.cool_domain}"
   ip                                        = local.ipa_ips[0]
-  nessus_groups                             = var.nessus_groups
-  nessus_hostname_key                       = var.nessus_hostname_key
-  nessus_key_key                            = var.nessus_key_key
-  nessus_port_key                           = var.nessus_port_key
   netbios_name                              = var.netbios_name
   qualys_cloud_agent_activation_id_key      = var.qualys_cloud_agent_activation_id_key
   qualys_cloud_agent_customer_id_key        = var.qualys_cloud_agent_customer_id_key
@@ -62,7 +58,7 @@ module "ipa1" {
     aws                                   = aws.sharedservicesprovisionaccount_ipa1
     aws.provision_ssm_parameter_read_role = aws.provision_ssm_parameter_read_role
   }
-  source = "github.com/cisagov/freeipa-server-tf-module"
+  source = "github.com/cisagov/freeipa-server-tf-module?ref=improvement%2Fremove-cdm-nessus-agent"
 
   ami_owner_account_id                      = local.images_account_id
   crowdstrike_falcon_sensor_customer_id_key = var.crowdstrike_falcon_sensor_customer_id_key
@@ -70,10 +66,6 @@ module "ipa1" {
   domain                                    = var.cool_domain
   hostname                                  = "ipa1.${var.cool_domain}"
   ip                                        = local.ipa_ips[1]
-  nessus_groups                             = var.nessus_groups
-  nessus_hostname_key                       = var.nessus_hostname_key
-  nessus_key_key                            = var.nessus_key_key
-  nessus_port_key                           = var.nessus_port_key
   netbios_name                              = var.netbios_name
   qualys_cloud_agent_activation_id_key      = var.qualys_cloud_agent_activation_id_key
   qualys_cloud_agent_customer_id_key        = var.qualys_cloud_agent_customer_id_key
@@ -89,7 +81,7 @@ module "ipa2" {
     aws                                   = aws.sharedservicesprovisionaccount_ipa2
     aws.provision_ssm_parameter_read_role = aws.provision_ssm_parameter_read_role
   }
-  source = "github.com/cisagov/freeipa-server-tf-module"
+  source = "github.com/cisagov/freeipa-server-tf-module?ref=improvement%2Fremove-cdm-nessus-agent"
 
   ami_owner_account_id                      = local.images_account_id
   crowdstrike_falcon_sensor_customer_id_key = var.crowdstrike_falcon_sensor_customer_id_key
@@ -97,10 +89,6 @@ module "ipa2" {
   domain                                    = var.cool_domain
   hostname                                  = "ipa2.${var.cool_domain}"
   ip                                        = local.ipa_ips[2]
-  nessus_groups                             = var.nessus_groups
-  nessus_hostname_key                       = var.nessus_hostname_key
-  nessus_key_key                            = var.nessus_key_key
-  nessus_port_key                           = var.nessus_port_key
   netbios_name                              = var.netbios_name
   qualys_cloud_agent_activation_id_key      = var.qualys_cloud_agent_activation_id_key
   qualys_cloud_agent_customer_id_key        = var.qualys_cloud_agent_customer_id_key
