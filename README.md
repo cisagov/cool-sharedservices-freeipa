@@ -56,9 +56,9 @@ module "example" {
 | Name | Source | Version |
 | ---- | ------ | ------- |
 | cw\_alarms\_ipa | github.com/cisagov/instance-cw-alarms-tf-module | n/a |
-| ipa0 | github.com/cisagov/freeipa-server-tf-module | improvement%2Fremove-cdm-nessus-agent |
-| ipa1 | github.com/cisagov/freeipa-server-tf-module | improvement%2Fremove-cdm-nessus-agent |
-| ipa2 | github.com/cisagov/freeipa-server-tf-module | improvement%2Fremove-cdm-nessus-agent |
+| ipa0 | github.com/cisagov/freeipa-server-tf-module | n/a |
+| ipa1 | github.com/cisagov/freeipa-server-tf-module | n/a |
+| ipa2 | github.com/cisagov/freeipa-server-tf-module | n/a |
 | security\_groups | ./security_groups | n/a |
 
 ## Resources ##
