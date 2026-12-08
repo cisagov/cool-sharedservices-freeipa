@@ -58,34 +58,6 @@ variable "crowdstrike_falcon_sensor_tags_key" {
   type        = string
 }
 
-variable "nessus_groups" {
-  default     = ["COOL_Fed_32"]
-  description = "A list of strings, each of which is the name of a group in the CDM Tenable Nessus server that the Nessus Agent should join (e.g. [\"group1\", \"group2\"])."
-  nullable    = false
-  type        = list(string)
-}
-
-variable "nessus_hostname_key" {
-  default     = "/cdm/nessus_hostname"
-  description = "The SSM Parameter Store key whose corresponding value contains the hostname of the CDM Tenable Nessus server to which the Nessus Agent should link (e.g. /cdm/nessus/hostname)."
-  nullable    = false
-  type        = string
-}
-
-variable "nessus_key_key" {
-  default     = "/cdm/nessus_key"
-  description = "The SSM Parameter Store key whose corresponding value contains the secret key that the Nessus Agent should use when linking with the CDM Tenable Nessus server (e.g. /cdm/nessus/key)."
-  nullable    = false
-  type        = string
-}
-
-variable "nessus_port_key" {
-  default     = "/cdm/nessus_port"
-  description = "The SSM Parameter Store key whose corresponding value contains the port to which the Nessus Agent should connect when linking with the CDM Tenable Nessus server (e.g. /cdm/nessus/port)."
-  nullable    = false
-  type        = string
-}
-
 variable "netbios_name" {
   default     = "COOL"
   description = "The NetBIOS name to be used by the server (e.g. EXAMPLE).  Note that NetBIOS names are restricted to at most 15 characters.  These characters must consist only of uppercase letters, numbers, and dashes."
